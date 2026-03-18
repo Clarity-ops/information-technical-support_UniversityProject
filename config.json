@@ -1,0 +1,15 @@
+{
+  "backend": {
+    "ml": {
+      "modelPath": "./data/model.json",
+      "trainingDataPath": "./data/training.json"
+    },
+    "logging": {
+      "errorLog": "./logs/error.log",
+      "actionLog": "./logs/action.log"
+    }
+  },
+  "app": {
+    "version": "1.0.0"
+  }
+}
