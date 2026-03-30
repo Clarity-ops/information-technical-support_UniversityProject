@@ -41,3 +41,9 @@ Open a new terminal window:
 cd frontend
 npm install
 npm run dev
+
+## Task 2: Testing and Bug Fixing
+
+- Performed functional testing (Normal, Boundary, Exceptional cases).
+- Found and fixed a critical bug (BUG-001) where the frontend failed to handle HTTP 500 errors properly via the native `fetch` API.
+- Added Native Node.js Unit Tests for the custom Ukrainian Stemming algorithm (`node --test`).
