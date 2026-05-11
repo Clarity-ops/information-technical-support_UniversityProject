@@ -1,31 +1,25 @@
-import { useState, useCallback } from 'react';
-import { createApiClient } from '../api/client.js';
+import { useState } from 'react';
+import { classifyDocument } from '../api/client.js';
 
 export const useClassifier = (baseUrl) => {
-  const [state, setState] = useState({
-    status: 'idle',
-    result: null,
-    error: null,
-  });
+  const [status, setStatus] = useState('idle');
+  const [result, setResult] = useState(null);
+  const [error, setError] = useState(null);
 
-  const classify = useCallback(
-    async (text) => {
-      setState((prev) => ({ ...prev, status: 'loading', error: null }));
-      try {
-        const apiCall = createApiClient(baseUrl)('/api/classify');
-        const data = await apiCall({ text });
-        setState({ status: 'success', result: data.category, error: null });
-      } catch (error) {
-        setState({ status: 'error', result: null, error: error.message });
-      }
-    },
-    [baseUrl],
-  );
+  const classify = async (data) => {
+    setStatus('loading');
+    setError(null);
+    setResult(null);
 
-  const reset = useCallback(
-    () => setState({ status: 'idle', result: null, error: null }),
-    [],
-  );
+    try {
+      const response = await classifyDocument(baseUrl, data);
+      setResult(response.category || response.result || response);
+      setStatus('success');
+    } catch (err) {
+      setError(err.message);
+      setStatus('error');
+    }
+  };
 
-  return { ...state, classify, reset };
+  return { status, result, error, classify };
 };

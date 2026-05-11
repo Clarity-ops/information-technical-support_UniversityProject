@@ -8,6 +8,8 @@ import {
   withErrorHandling,
   validateRequest,
   httpLogger,
+  upload,
+  processUploadedFile,
 } from './api/middlewares.js';
 import { loadOrTrainClassifier } from './ml/initClassifier.js';
 
@@ -40,6 +42,8 @@ export const initServer = (env) => async () => {
 
   app.post(
     '/api/classify',
+    upload.single('document'),
+    processUploadedFile,
     withErrorHandling(errorLogger)(validateRequest(['text'])),
     withErrorHandling(errorLogger)(
       handleClassification(classifier)(actionLogger),

@@ -47,3 +47,11 @@ npm run dev
 - Performed functional testing (Normal, Boundary, Exceptional cases).
 - Found and fixed a critical bug (BUG-001) where the frontend failed to handle HTTP 500 errors properly via the native `fetch` API.
 - Added Native Node.js Unit Tests for the custom Ukrainian Stemming algorithm (`node --test`).
+
+## Task 4: Software Enhancement (v1.1.0) & Regression Testing
+
+- New Module: Added comprehensive file upload support to automate the extraction of text from physical .txt and .docx documents.
+- Architecture Update: Integrated multer for memory buffering and mammoth.js for XML text extraction, decoupled via the Express middleware pattern.
+- UI Enhancements: Transitioned to a Tabbed interface and implemented a Drag-and-Drop dropzone.
+- Fix / UX Protection: Implemented an automatic input-locking mechanism that disables the manual text area when a file is selected, effectively preventing conflicting multi-source data submissions.
+- Testing: Conducted full functional testing on the new module and successful regression testing, confirming 100% backward compatibility for manual text input features.
